@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spot-smart
+  labels:
+    app: spot-smart
+
+spec:
+  selector:
+    matchLabels:
+      app: spot-smart
+
+  replicas: 1
+
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+
+  revisionHistoryLimit: 0
+
+  template:
+    metadata:
+      labels:
+        app: spot-smart
+
+    spec:
+
+      containers:
+        - name: spot-smart
+          image: spot-smart-image
+
+          ports:
+            - containerPort: 8085
+            - containerPort: 9500
+
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+              ephemeral-storage: "2Gi"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+              ephemeral-storage: "5Gi"

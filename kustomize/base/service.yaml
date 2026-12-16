@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: spot-smart-service
+  annotations:
+    k8s.grafana.com/scrape: "true"
+    k8s.grafana.com/metrics.portNumber: "9500"
+spec:
+  selector:
+    app: spot-smart
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8085
+      targetPort: 8085
+    - name: metrics
+      protocol: TCP
+      port: 9500
+      targetPort: 9500

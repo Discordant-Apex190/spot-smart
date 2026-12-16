@@ -1,0 +1,10 @@
+# values.yaml — the three-node ORDERS cluster
+config:
+  cluster:
+    enabled: true
+    replicas: 3          # nats-0, nats-1, nats-2
+  jetstream:
+    enabled: true
+    fileStore:
+      pvc:
+        size: 10Gi       # the sizing baseline from the previous page

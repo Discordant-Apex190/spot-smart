@@ -1,0 +1,7 @@
+apiVersion: jetstream.nats.io/v1beta2
+kind: Consumer
+metadata:
+  name: payments-backup
+spec:
+  streamName: PAYMENTS
+  durableName: payments-backup

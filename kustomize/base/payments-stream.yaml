@@ -1,0 +1,9 @@
+apiVersion: jetstream.nats.io/v1beta2
+kind: Stream
+metadata:
+  name: payments
+spec:
+  name: PAYMENTS
+  subjects: ["payments.>"]
+  storage: file
+  replicas: 3
