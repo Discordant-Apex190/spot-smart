@@ -1,16 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-
 resources:
+  - cm.yaml
   - deployment.yaml
   - service.yaml
   - payments-stream.yaml
   - payments-processor.yaml
   - payments-backup.yaml
-
-
-
-images:
-  - name: spot-smart-image
-#    newName: #add the name for a container registry
-    newTag: v1.0.0

@@ -5,3 +5,8 @@ metadata:
 spec:
   streamName: PAYMENTS
   durableName: payments-processor
+  filterSubject: "payments.>"
+  ackPolicy: explicit
+  deliverPolicy: all
+  maxDeliver: 10
+  ackWait: 30s

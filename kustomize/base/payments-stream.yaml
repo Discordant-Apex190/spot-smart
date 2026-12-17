@@ -6,4 +6,6 @@ spec:
   name: PAYMENTS
   subjects: ["payments.>"]
   storage: file
-  replicas: 3
+  replicas: 1
+  maxBytes: 5368709120    # 5 GiB
+  maxAge: 2160h           # 90 days; R2 holds the long-term copy

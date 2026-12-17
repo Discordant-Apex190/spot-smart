@@ -5,8 +5,8 @@ resources:
   - ../../base
 
 #images:
-#  - name: axdataacr.azurecr.io/trellis-data-projection-service
-#    newName: trellis-data-projection-service-image
+#  - name: ghcr
+#    newName: image
 #    newTag: dev
 #
 #patches:
