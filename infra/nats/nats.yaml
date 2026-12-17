@@ -12,12 +12,9 @@ spec:
         kind: HelmRepository
         name: nats
   values:
-  config:
-    cluster:
-      enabled: true
-      replicas: 1
-    jetstream:
-      enabled: true
-      fileStore:
-        pvc:
-          size: 10Gi
+    config:
+      jetstream:
+        enabled: true
+        fileStore:
+          pvc:
+            size: 10Gi
