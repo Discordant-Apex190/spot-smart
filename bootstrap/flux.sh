@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-GITHUB_OWNER=<your-github-username>
+GITHUB_OWNER=Discordant-Apex190
 GITHUB_REPO=spot-smart
 FLUX_PATH=clusters/prod
 
