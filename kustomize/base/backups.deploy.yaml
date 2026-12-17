@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-backup
+  labels: { app: payments-backup }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: payments-backupr }
+  template:
+    metadata:
+      labels: { app: payments-backup }
+    spec:
+      containers:
+        - name: payments-backup
+          image: spot-smart-image
+          command: ["consumer"]
+          envFrom:
+            - configMapRef: { name: spot-smart }
+          resources:
+            requests: { memory: "64Mi", cpu: "50m" }
+            limits:   { memory: "256Mi", cpu: "250m" }

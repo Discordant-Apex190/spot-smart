@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-consumer
+  labels: { app: payments-consumer }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: payments-consumer }
+  template:
+    metadata:
+      labels: { app: payments-consumer }
+    spec:
+      containers:
+        - name: payments-consumer
+          image: spot-smart-image
+          command: ["consumer"]
+          envFrom:
+            - configMapRef: { name: spot-smart }
+          resources:
+            requests: { memory: "64Mi", cpu: "50m" }
+            limits:   { memory: "256Mi", cpu: "250m" }

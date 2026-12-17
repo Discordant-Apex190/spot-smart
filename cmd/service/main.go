@@ -4,16 +4,16 @@ import (
 	"context"
 	"log"
 	"net/http"
+	"os"
 	"spotsmart/internal/payments"
 
 	"github.com/nats-io/nats.go"
 	"github.com/nats-io/nats.go/jetstream"
 )
 
-const natsURL = "nats://nats:4222"
-
 func main() {
 	// Connect to NATS
+	natsURL := os.Getenv("NATS_URL")
 	nc, err := nats.Connect(natsURL)
 	if err != nil {
 		log.Fatal(err)
@@ -33,7 +33,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.Handle("POST /webhooks/payments", payments.HandlePaymentWebhook(publish))
 
-	err = http.ListenAndServe(":8080", mux)
+	err = http.ListenAndServe(":8085", mux)
 	if err != nil {
 		log.Fatal(err)
 	}

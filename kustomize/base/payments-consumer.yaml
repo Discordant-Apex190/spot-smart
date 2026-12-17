@@ -1,10 +1,10 @@
 apiVersion: jetstream.nats.io/v1beta2
 kind: Consumer
 metadata:
-  name: payments-processor
+  name: payments-consumer
 spec:
   streamName: PAYMENTS
-  durableName: payments-processor
+  durableName: payments-consumer
   filterSubject: "payments.>"
   ackPolicy: explicit
   deliverPolicy: all

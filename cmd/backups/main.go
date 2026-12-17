@@ -4,6 +4,7 @@ import (
 	"context"
 	"io"
 	"log"
+	"os"
 	"os/signal"
 	"spotsmart/clients"
 	"spotsmart/internal/payments"
@@ -13,8 +14,6 @@ import (
 	"github.com/nats-io/nats.go/jetstream"
 )
 
-const natsURL = "nats://nats:4222"
-
 func main() {
 	ctx, stop := signal.NotifyContext(
 		context.Background(),
@@ -23,6 +22,7 @@ func main() {
 	)
 	defer stop()
 
+	natsURL := os.Getenv("NATS_URL")
 	nc, err := nats.Connect(natsURL)
 	if err != nil {
 		log.Fatal(err)

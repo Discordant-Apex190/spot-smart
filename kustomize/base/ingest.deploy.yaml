@@ -4,43 +4,36 @@ metadata:
   name: spot-smart
   labels:
     app: spot-smart
-
 spec:
+  replicas: 1
+  revisionHistoryLimit: 3
   selector:
     matchLabels:
       app: spot-smart
-
-  replicas: 1
-
   strategy:
     type: RollingUpdate
     rollingUpdate:
       maxUnavailable: 0
       maxSurge: 1
-
-  revisionHistoryLimit: 3
-
   template:
     metadata:
       labels:
         app: spot-smart
-
     spec:
-
       containers:
         - name: spot-smart
           image: spot-smart-image
-
+          command: ["service"]
+          envFrom:
+            - configMapRef:
+                name: spot-smart
           ports:
-            - containerPort: 8085
-            - containerPort: 9500
-
+            - name: http
+              containerPort: 8085
           resources:
             requests:
               memory: "128Mi"
               cpu: "100m"
-              ephemeral-storage: "2Gi"
             limits:
               memory: "512Mi"
               cpu: "500m"
-              ephemeral-storage: "5Gi"
