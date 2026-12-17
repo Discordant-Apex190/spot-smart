@@ -1,0 +1,10 @@
+cluster-init: true
+flannel-backend: none
+disable-network-policy: true
+disable-kube-proxy: true
+disable:
+  - traefik
+  - servicelb
+tls-san:
+  - TAILSCALE_IP     # filled in by install.sh
+  - NODE_HOSTNAME    # filled in by install.sh
