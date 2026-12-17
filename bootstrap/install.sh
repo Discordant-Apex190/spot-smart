@@ -5,6 +5,19 @@ cd "$(dirname "$0")"
 CILIUM_VERSION=1.20.5
 GATEWAY_API_VERSION=v1.6.3
 
+# Tools (installed only if missing)
+if ! command -v helm >/dev/null; then
+  curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+fi
+if ! command -v cilium >/dev/null; then
+  CILIUM_CLI_VERSION=$(curl -s https://raw.githubusercontent.com/cilium/cilium-cli/main/stable.txt)
+  curl -L --fail --remote-name-all \
+    "https://github.com/cilium/cilium-cli/releases/download/${CILIUM_CLI_VERSION}/cilium-linux-amd64.tar.gz"{,.sha256sum}
+  sha256sum --check cilium-linux-amd64.tar.gz.sha256sum
+  tar xzf cilium-linux-amd64.tar.gz -C /usr/local/bin
+  rm cilium-linux-amd64.tar.gz{,.sha256sum}
+fi
+
 NODE_IP=$(ip -4 route get 1.1.1.1 | awk '{print $7; exit}')
 TS_IP=$(tailscale ip -4)
 echo "Node IP: ${NODE_IP}  Tailscale IP: ${TS_IP}  Hostname: $(hostname)"
@@ -33,7 +46,7 @@ for crd in gatewayclasses gateways httproutes referencegrants grpcroutes; do
 done
 
 # Cilium
-helm repo add cilium https://helm.cilium.io
+helm repo add cilium https://helm.cilium.io --force-update
 helm repo update
 helm upgrade --install cilium cilium/cilium \
   --version "$CILIUM_VERSION" \
