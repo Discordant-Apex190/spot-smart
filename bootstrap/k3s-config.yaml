@@ -5,6 +5,7 @@ disable-kube-proxy: true
 disable:
   - traefik
   - servicelb
+  - gateway-api-crd   # Cilium needs the Gateway API CRDs from install.sh, not k3s's copy
 tls-san:
-  - TAILSCALE_IP     # filled in by install.sh
-  - NODE_HOSTNAME    # filled in by install.sh
+  - TAILSCALE_IP
+  - NODE_HOSTNAME
