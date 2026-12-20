@@ -1,11 +1,11 @@
 cluster-init: true
-flannel-backend: none
-disable-network-policy: true
-disable-kube-proxy: true
+flannel-backend: none        # Cilium is the CNI
+disable-network-policy: true # Cilium enforces policies
+disable-kube-proxy: true     # Cilium replaces kube-proxy
 disable:
-  - traefik
+  - traefik           # Flux installs its own Traefik as the Gateway
   - servicelb
-  - gateway-api-crd   # Cilium needs the Gateway API CRDs from install.sh, not k3s's copy
+  - gateway-api-crd   # install.sh applies the Gateway API CRDs; k3s's copy would overwrite them
 tls-san:
   - TAILSCALE_IP
   - NODE_HOSTNAME

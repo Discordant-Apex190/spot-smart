@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 CILIUM_VERSION=1.20.5
-GATEWAY_API_VERSION=v1.6.3
+GATEWAY_API_VERSION=v1.7.0
 
 # Tools (installed only if missing)
 if ! command -v helm >/dev/null; then
@@ -40,10 +40,9 @@ export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 # Wait for the API server to answer
 until kubectl get --raw /readyz >/dev/null 2>&1; do sleep 2; done
 
-# Gateway API CRDs (must exist before Cilium starts its Gateway controller)
-for crd in gatewayclasses gateways httproutes referencegrants grpcroutes tlsroutes backendtlspolicies; do
-  kubectl apply --server-side -f "https://raw.githubusercontent.com/kubernetes-sigs/gateway-api/${GATEWAY_API_VERSION}/config/crd/standard/gateway.networking.k8s.io_${crd}.yaml"
-done
+# Gateway API CRDs (used by Traefik, which Flux installs later)
+kubectl apply --server-side -f \
+  "https://github.com/kubernetes-sigs/gateway-api/releases/download/${GATEWAY_API_VERSION}/standard-install.yaml"
 
 # Cilium
 helm repo add cilium https://helm.cilium.io --force-update
