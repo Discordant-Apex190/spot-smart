@@ -9,3 +9,4 @@ spec:
   replicas: 1
   maxBytes: 5368709120    # 5 GiB
   maxAge: 2160h           # 90 days; R2 holds the long-term copy
+  duplicateWindow: 24h

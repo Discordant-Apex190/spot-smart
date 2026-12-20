@@ -4,11 +4,8 @@ kind: Kustomization
 resources:
   - ../../base
 
-#images:
-#  - name: ghcr
-#    newName: image
-#    newTag: dev
-#
-#patches:
-#  - path: cm.yaml
+images:
+  - name: spot-smart-image
+    newName: spot-smart
+    newTag: dev
 

@@ -24,7 +24,7 @@ func HandlePaymentWebhook(publish Publisher) http.HandlerFunc {
 			return
 		}
 
-		if !verifySignature(r.Header.Get("X-Signature"), body) {
+		if !verifySignature(r.Header.Get("x-square-hmacsha256-signature"), body) {
 			http.Error(w, "Unauthorized", http.StatusUnauthorized)
 			return
 		}

@@ -6,7 +6,7 @@ metadata:
 spec:
   replicas: 1
   selector:
-    matchLabels: { app: payments-backupr }
+    matchLabels: { app: payments-backup }
   template:
     metadata:
       labels: { app: payments-backup }
@@ -14,7 +14,7 @@ spec:
       containers:
         - name: payments-backup
           image: spot-smart-image
-          command: ["consumer"]
+          command: ["backups"]
           envFrom:
             - configMapRef: { name: spot-smart }
           resources:

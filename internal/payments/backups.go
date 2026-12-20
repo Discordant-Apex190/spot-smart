@@ -7,14 +7,13 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"path"
 	"spotsmart/internal"
 
 	"github.com/nats-io/nats.go/jetstream"
 )
 
-const (
-	backupsConsumer = "payments-backup"
-)
+const backupsConsumer = "payments-backup"
 
 type Backup func(ctx context.Context, objectName string, payload io.Reader) error
 
@@ -28,15 +27,17 @@ func ConsumeBackups(ctx context.Context, js jetstream.JetStream, backup Backup) 
 		var event internal.PaymentWebhookEvent
 
 		unmarshalErr := json.Unmarshal(msg.Data(), &event)
-		if err != nil {
+		if unmarshalErr != nil {
 			log.Printf("Invalid event: %v", unmarshalErr)
 			_ = msg.Term()
 			return
 		}
 
-		objectName := "payments/" +
-			event.CreatedAt.UTC().Format("2006/01/02") +
-			"/" + event.EventID + ".json"
+		objectName := path.Join(
+			"merchants", event.MerchantID, "payments",
+			event.CreatedAt.UTC().Format("2006/01/02"),
+			event.EventID+".json",
+		)
 
 		backupErr := backup(ctx, objectName, bytes.NewReader(msg.Data()))
 		if backupErr != nil {

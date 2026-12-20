@@ -10,7 +10,7 @@ import (
 
 const (
 	streamName   = "PAYMENTS"
-	consumerName = "payments-processor"
+	consumerName = "payments-consumer"
 )
 
 // Consume blocks until ctx is canceled, then drains and returns.
@@ -23,7 +23,7 @@ func Consume(ctx context.Context, js jetstream.JetStream) error {
 	}
 
 	cc, err := consumer.Consume(func(msg jetstream.Msg) {
-		log.Printf("processing %s", msg.Data())
+		log.Printf("processing %s", msg.Subject())
 
 		ackErr := msg.Ack()
 		if ackErr != nil {

@@ -2,8 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - cm.yaml
-  - deployment.yaml
   - service.yaml
   - payments-stream.yaml
-  - payments-processor.yaml
+  - payments-consumer.yaml
   - payments-backup.yaml
+  
+  - deploy.backups.yaml
+  - deploy.consumer.yaml
+  - deploy.ingest.yaml
