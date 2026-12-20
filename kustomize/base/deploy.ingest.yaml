@@ -4,6 +4,8 @@ metadata:
   name: spot-smart
   labels:
     app: spot-smart
+  annotations:
+    reloader.stakater.com/auto: "true"
 spec:
   replicas: 1
   revisionHistoryLimit: 3
@@ -27,6 +29,9 @@ spec:
           envFrom:
             - configMapRef:
                 name: spot-smart
+            - secretRef:
+                name: spot-smart-secrets
+                optional: true
           ports:
             - name: http
               containerPort: 8085

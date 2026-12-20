@@ -4,6 +4,7 @@ namespace: spotsiq
 resources:
   - namespace.yaml
   - ../../base
+  - infisical.yaml
 images:
   - name: spot-smart-image
     newName: ghcr.io/discordant-apex190/spot-smart
