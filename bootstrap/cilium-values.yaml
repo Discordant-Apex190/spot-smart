@@ -4,6 +4,9 @@
 kubeProxyReplacement: true
 k8sServicePort: 6443
 
+bpf:
+  masquerade: true     # eBPF masquerading + BPF host routing; needed for Gateway (Envoy) traffic
+
 ipam:
   operator:
     clusterPoolIPv4PodCIDRList: ["10.42.0.0/16"]   # k3s default pod range

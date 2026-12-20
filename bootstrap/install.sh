@@ -41,7 +41,7 @@ export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 until kubectl get --raw /readyz >/dev/null 2>&1; do sleep 2; done
 
 # Gateway API CRDs (must exist before Cilium starts its Gateway controller)
-for crd in gatewayclasses gateways httproutes referencegrants grpcroutes; do
+for crd in gatewayclasses gateways httproutes referencegrants grpcroutes tlsroutes backendtlspolicies; do
   kubectl apply --server-side -f "https://raw.githubusercontent.com/kubernetes-sigs/gateway-api/${GATEWAY_API_VERSION}/config/crd/standard/gateway.networking.k8s.io_${crd}.yaml"
 done
 
