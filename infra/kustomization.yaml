@@ -11,3 +11,5 @@ resources:
   
   - reloader/helmrepository.yaml
   - reloader/reloader.yaml
+
+  - gateway/gatewayclass.yaml
