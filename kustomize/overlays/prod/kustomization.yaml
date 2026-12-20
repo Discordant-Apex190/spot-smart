@@ -7,6 +7,8 @@ resources:
   - namespace.yaml
   - gateway.yaml
   - infisical.yaml
+  - cloudflared.yam
+  - cloudflared-secret.yaml
   
 images:
   - name: spot-smart-image
