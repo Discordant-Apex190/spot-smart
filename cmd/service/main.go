@@ -33,6 +33,12 @@ func main() {
 	mux := http.NewServeMux()
 	mux.Handle("POST /webhooks/payments", payments.HandlePaymentWebhook(publish))
 
+	// Will throw into a handler file with some others later
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte("ok"))
+	})
+
 	err = http.ListenAndServe(":8085", mux)
 	if err != nil {
 		log.Fatal(err)
