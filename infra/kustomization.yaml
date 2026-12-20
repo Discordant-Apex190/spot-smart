@@ -5,3 +5,9 @@ resources:
   - nats/helmrepository.yaml
   - nats/nats.yaml
   - nats/nack.yaml
+
+  - infisical/helmrepository.yaml
+  - infisical/operator.yaml
+  
+  - reloader/helmrepository.yaml
+  - reloader/reloader.yaml
