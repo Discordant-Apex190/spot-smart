@@ -12,27 +12,27 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: traefik
-  values:
-    providers:
-      kubernetesGateway:
-        enabled: true
-        gatewayClass: traefik   # only watch our GatewayClass
-      kubernetesIngress:
-        enabled: false
-      kubernetesCRD:
-        enabled: false
-    gatewayClass:
-      name: traefik
-    gateway:
-      enabled: false            # our Gateway lives in the prod overlay
-    service:
-      type: ClusterIP           # only cloudflared reaches it
-    ports:
-      websecure:
-        enabled: false          # no HTTPS entrypoint; Cloudflare terminates TLS
-    resources:
-      requests:
-        cpu: 50m
-        memory: 64Mi
-      limits:
-        memory: 256Mi
+    values:
+      providers:
+        kubernetesGateway:
+          enabled: true
+        kubernetesIngress:
+          enabled: false
+        kubernetesCRD:
+          enabled: false
+      gatewayClass:
+        name: traefik
+      gateway:
+        enabled: false            # our Gateway lives in the prod overlay
+      service:
+        type: ClusterIP           # only cloudflared reaches it
+      ports:
+        websecure:
+          expose:
+            default: false        # HTTPS not on the Service; Cloudflare terminates TLS
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
