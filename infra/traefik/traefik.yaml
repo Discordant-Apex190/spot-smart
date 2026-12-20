@@ -1,0 +1,38 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: traefik
+  namespace: traefik
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: traefik
+      version: "42.3.0"         # check with: helm search repo traefik/traefik
+      sourceRef:
+        kind: HelmRepository
+        name: traefik
+  values:
+    providers:
+      kubernetesGateway:
+        enabled: true
+        gatewayClass: traefik   # only watch our GatewayClass
+      kubernetesIngress:
+        enabled: false
+      kubernetesCRD:
+        enabled: false
+    gatewayClass:
+      name: traefik
+    gateway:
+      enabled: false            # our Gateway lives in the prod overlay
+    service:
+      type: ClusterIP           # only cloudflared reaches it
+    ports:
+      websecure:
+        enabled: false          # no HTTPS entrypoint; Cloudflare terminates TLS
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        memory: 256Mi

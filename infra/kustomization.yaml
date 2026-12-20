@@ -12,4 +12,6 @@ resources:
   - reloader/helmrepository.yaml
   - reloader/reloader.yaml
 
-  - gateway/gatewayclass.yaml
+  - traefik/namespace.yaml
+  - traefik/helmrepository.yaml
+  - traefik/traefik.yaml
