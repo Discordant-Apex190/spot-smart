@@ -7,6 +7,5 @@ resources:
   - payments-consumer.yaml
   - payments-backup.yaml
   
-  - deploy.backups.yaml
   - deploy.consumer.yaml
   - deploy.ingest.yaml

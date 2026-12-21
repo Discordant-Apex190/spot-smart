@@ -15,3 +15,12 @@ resources:
   - traefik/namespace.yaml
   - traefik/helmrepository.yaml
   - traefik/traefik.yaml
+
+  - cert-manager/namespace.yaml
+  - cert-manager/helmrepository.yaml
+  - cert-manager/cert-manager.yaml
+
+  - cnpg/namespace.yaml
+  - cnpg/helmrepository.yaml
+  - cnpg/operator.yaml
+  - cnpg/barman-cloud.yaml
