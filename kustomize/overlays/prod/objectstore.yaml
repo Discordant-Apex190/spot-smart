@@ -1,0 +1,20 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: r2-backups
+spec:
+  retentionPolicy: "30d"
+  configuration:
+    destinationPath: "s3://spotsiq-pg-backups/"
+    endpointURL: "https://8539272a828eea2f79ae5c7da6fa1b11.r2.cloudflarestorage.com"
+    s3Credentials:
+      accessKeyId:
+        name: r2-backup-creds
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: r2-backup-creds
+        key: ACCESS_SECRET_KEY
+    wal:
+      compression: gzip
+    data:
+      compression: gzip

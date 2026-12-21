@@ -16,3 +16,4 @@ images:
     newTag: v1.0.2
 patches:
   - path: cm.yaml
+  - path: database-url.yaml
