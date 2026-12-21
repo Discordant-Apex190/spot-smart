@@ -9,6 +9,10 @@ resources:
   - infisical.yaml
   - cloudflared.yaml
   - cloudflared-secret.yaml
+  - postgres.yaml
+  - objectstore.yaml
+  - r2-backup-secret.yaml
+  - scheduled-backup.yaml
   
 images:
   - name: spot-smart-image
