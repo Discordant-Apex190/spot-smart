@@ -9,6 +9,7 @@ import (
 	"log"
 	"path"
 	"spotsmart/internal"
+	"time"
 
 	"github.com/nats-io/nats.go/jetstream"
 )
@@ -25,31 +26,49 @@ func ConsumeBackups(ctx context.Context, js jetstream.JetStream, backup Backup) 
 
 	cc, err := consumer.Consume(func(msg jetstream.Msg) {
 		var event internal.PaymentWebhookEvent
-
 		unmarshalErr := json.Unmarshal(msg.Data(), &event)
+
 		if unmarshalErr != nil {
-			log.Printf("Invalid event: %v", unmarshalErr)
+			log.Printf("invalid event on %s: %v", msg.Subject(), unmarshalErr)
 			_ = msg.Term()
 			return
 		}
 
+		if event.MerchantID == "" || event.EventID == "" {
+			log.Printf("event missing merchant or event ID on %s, dropping", msg.Subject())
+			_ = msg.Term()
+			return
+		}
+
+		created := event.CreatedAt
+		if created.IsZero() {
+			if meta, metaErr := msg.Metadata(); metaErr == nil {
+				created = meta.Timestamp
+			} else {
+				created = time.Now()
+			}
+		}
+
 		objectName := path.Join(
 			"merchants", event.MerchantID, "payments",
-			event.CreatedAt.UTC().Format("2006/01/02"),
+			created.UTC().Format("2006/01/02"),
 			event.EventID+".json",
 		)
 
 		backupErr := backup(ctx, objectName, bytes.NewReader(msg.Data()))
+
 		if backupErr != nil {
-			log.Printf("Backup failed: %v", backupErr)
-			_ = msg.Nak()
+			log.Printf("backup failed for %s: %v", event.EventID, backupErr)
+			_ = msg.NakWithDelay(30 * time.Second)
 			return
 		}
 
-		err = msg.Ack()
-		if err != nil {
-			log.Printf("Ack failed: %v", err)
+		ackErr := msg.Ack()
+
+		if ackErr != nil {
+			log.Printf("ack failed for %s: %v", event.EventID, ackErr)
 		}
+
 	})
 
 	if err != nil {
