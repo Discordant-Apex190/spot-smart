@@ -17,7 +17,7 @@ resources:
 images:
   - name: spot-smart-image
     newName: ghcr.io/discordant-apex190/spot-smart
-    newTag: v1.0.4
+    newTag: v1.0.5
 patches:
   - path: cm.yaml
   - path: database-url.yaml
