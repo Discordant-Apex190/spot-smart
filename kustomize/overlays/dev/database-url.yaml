@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-consumer
+spec:
+  template:
+    spec:
+      containers:
+        - name: payments-consumer
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: spot-postgres-credentials
+                  key: DATABASE_URL

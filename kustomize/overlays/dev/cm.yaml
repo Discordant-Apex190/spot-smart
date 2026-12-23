@@ -1,8 +1,6 @@
-# configmap.yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: spots-smart
-  namespace: default
+  name: spot-smart
 data:
-  #Add configs here
+  ENV: dev

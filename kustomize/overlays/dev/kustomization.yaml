@@ -3,9 +3,17 @@ kind: Kustomization
 
 resources:
   - ../../base
+  - namespace.yaml
+  - postgres.yaml
 
 images:
   - name: spot-smart-image
     newName: spot-smart
     newTag: dev
+
+namespace: spotsiq
+
+patches:
+  - path: cm.yaml
+  - path: database-url.yaml
 

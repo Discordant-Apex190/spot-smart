@@ -6,40 +6,8 @@ import "time"
 
 type Spot struct {
 	Merchant Merchant
-	Orders   []BatchOrders
+	Payments []Payment
 	Location string
-}
-
-// Orders
-
-type BatchOrders struct {
-	Orders Orders
-}
-
-type Orders struct {
-	Id          string     `json:"id"`
-	LocationId  string     `json:"location_id"`
-	ReferenceId string     `json:"reference_id"`
-	LineItems   LineItems  `json:"line_items"`
-	TotalMoney  TotalMoney `json:"total_money"`
-}
-
-type LineItems []struct {
-	Uid            string         `json:"uid"`
-	Name           string         `json:"name"`
-	Quantity       string         `json:"quantity"`
-	BasePriceMoney BasePriceMoney `json:"base_price_money"`
-	TotalMoney     TotalMoney     `json:"total_money"`
-}
-
-type BasePriceMoney struct {
-	Amount   int    `json:"amount"`
-	Currency string `json:"currency"`
-}
-
-type TotalMoney struct {
-	Amount   int    `json:"amount"`
-	Currency string `json:"currency"`
 }
 
 // Merchants
@@ -76,57 +44,27 @@ type EventObject struct {
 }
 
 type Payment struct {
-	ID             string         `json:"id"`
-	CreatedAt      time.Time      `json:"created_at"`
-	UpdatedAt      time.Time      `json:"updated_at"`
-	AmountMoney    Money          `json:"amount_money"`
-	TotalMoney     Money          `json:"total_money"`
-	ApprovedMoney  Money          `json:"approved_money"`
-	Status         string         `json:"status"`
-	DelayDuration  string         `json:"delay_duration"`
-	DelayAction    string         `json:"delay_action"`
-	DelayedUntil   time.Time      `json:"delayed_until"`
-	SourceType     string         `json:"source_type"`
-	CardDetails    CardDetails    `json:"card_details"`
-	LocationID     string         `json:"location_id"`
-	OrderID        string         `json:"order_id"`
-	RiskEvaluation RiskEvaluation `json:"risk_evaluation"`
-	Capabilities   []string       `json:"capabilities"`
-	ReceiptNumber  string         `json:"receipt_number"`
-	VersionToken   string         `json:"version_token"`
+	ID            string    `json:"id"`
+	CreatedAt     time.Time `json:"created_at"`
+	UpdatedAt     time.Time `json:"updated_at"`
+	AmountMoney   Money     `json:"amount_money"`
+	TotalMoney    Money     `json:"total_money"`
+	TipMoney      Money     `json:"tip_money"`
+	ApprovedMoney Money     `json:"approved_money"`
+	RefundedMoney Money     `json:"refunded_money"`
+	Status        string    `json:"status"`
+	DelayDuration string    `json:"delay_duration"`
+	DelayAction   string    `json:"delay_action"`
+	DelayedUntil  time.Time `json:"delayed_until"`
+	SourceType    string    `json:"source_type"`
+	LocationID    string    `json:"location_id"`
+	OrderID       string    `json:"order_id"`
+	Capabilities  []string  `json:"capabilities"`
+	ReceiptNumber string    `json:"receipt_number"`
+	VersionToken  string    `json:"version_token"`
 }
 
 type Money struct {
 	Amount   int64  `json:"amount"`
 	Currency string `json:"currency"`
-}
-
-type CardDetails struct {
-	Status               string              `json:"status"`
-	Card                 Card                `json:"card"`
-	EntryMethod          string              `json:"entry_method"`
-	CvvStatus            string              `json:"cvv_status"`
-	AvsStatus            string              `json:"avs_status"`
-	StatementDescription string              `json:"statement_description"`
-	CardPaymentTimeline  CardPaymentTimeline `json:"card_payment_timeline"`
-}
-
-type Card struct {
-	CardBrand   string `json:"card_brand"`
-	Last4       string `json:"last_4"`
-	ExpMonth    int    `json:"exp_month"`
-	ExpYear     int    `json:"exp_year"`
-	Fingerprint string `json:"fingerprint"`
-	CardType    string `json:"card_type"`
-	PrepaidType string `json:"prepaid_type"`
-	Bin         string `json:"bin"`
-}
-
-type CardPaymentTimeline struct {
-	AuthorizedAt time.Time `json:"authorized_at"`
-}
-
-type RiskEvaluation struct {
-	CreatedAt time.Time `json:"created_at"`
-	RiskLevel string    `json:"risk_level"`
 }
