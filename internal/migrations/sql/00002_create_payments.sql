@@ -11,7 +11,7 @@ CREATE TABLE payments (
     refunded_cents BIGINT NOT NULL DEFAULT 0,
     currency       TEXT NOT NULL,
     created_at     TIMESTAMPTZ NOT NULL,
-    updated_at     TIMESTAMPTZ NOT NULL,
+    updated_at     TIMESTAMPTZ NOT NULL
 );
 
 CREATE INDEX idx_payments_merchant_created

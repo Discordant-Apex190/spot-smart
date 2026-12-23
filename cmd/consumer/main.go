@@ -18,7 +18,7 @@ func main() {
 
 	consumerClient, err := payments.NewConsumerClient(ctx)
 	if err != nil {
-		log.Printf("Error starting consumer client: %v", err)
+		log.Fatalf("Error starting consumer client: %v", err)
 	}
 	defer consumerClient.Close()
 
