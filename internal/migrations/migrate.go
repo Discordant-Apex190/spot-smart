@@ -5,6 +5,7 @@ import (
 	"embed"
 	"fmt"
 	"io/fs"
+	"log"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jackc/pgx/v5/stdlib"
@@ -36,8 +37,12 @@ func Run(ctx context.Context, pool *pgxpool.Pool) error {
 		return fmt.Errorf("create goose provider: %w", err)
 	}
 
-	if _, err := provider.Up(ctx); err != nil {
+	migrationResult, err := provider.Up(ctx)
+	if err != nil {
 		return fmt.Errorf("run migrations: %w", err)
 	}
+
+	log.Printf("migrations ran: %q", migrationResult)
+
 	return nil
 }

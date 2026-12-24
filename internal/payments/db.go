@@ -28,8 +28,18 @@ ON CONFLICT (payment_id) DO UPDATE SET
     updated_at     = EXCLUDED.updated_at
 WHERE EXCLUDED.updated_at >= payments.updated_at`
 
+const insertMerchant = `
+INSERT INTO merchants (
+	merchant_id, business_name, status, currency, main_location_id
+) VALUES (
+ $1, $2, $3, $4, $5
+)
+ON CONFLICT (merchant_id) DO NOTHING
+`
+
 type Storer interface {
 	SavePayment(ctx context.Context, raw json.RawMessage) error
+	SaveMerchant(ctx context.Context, merchant internal.Merchant) error
 }
 
 type Store struct {
@@ -72,6 +82,24 @@ func (s *Store) SavePayment(ctx context.Context, raw json.RawMessage) error {
 	)
 	if err != nil {
 		return fmt.Errorf("save payment %s: %w", p.Data.Object.Payment.ID, err)
+	}
+	return nil
+
+}
+
+func (s *Store) SaveMerchant(ctx context.Context, merchant internal.Merchant) error {
+	_, err := s.pool.Exec(
+		ctx,
+		insertMerchant,
+		merchant.Id,
+		merchant.BusinessName,
+		merchant.Status,
+		merchant.Currency,
+		merchant.MainLocationId,
+	)
+
+	if err != nil {
+		return fmt.Errorf("save merchant %s: %w", merchant.Id, err)
 	}
 	return nil
 

@@ -5,7 +5,9 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"spotsmart/clients"
 	"spotsmart/internal/migrations"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/nats-io/nats.go"
@@ -22,6 +24,7 @@ type ConsumerClient struct {
 	js    jetstream.JetStream
 	pool  *pgxpool.Pool
 	store Storer
+	env   string
 }
 
 func NewConsumerClient(ctx context.Context) (*ConsumerClient, error) {
@@ -48,7 +51,13 @@ func NewConsumerClient(ctx context.Context) (*ConsumerClient, error) {
 		return nil, fmt.Errorf("create jetstream: %w", err)
 	}
 
-	return &ConsumerClient{nc: nc, js: js, pool: pool, store: NewStore(pool)}, nil
+	return &ConsumerClient{
+		nc:    nc,
+		js:    js,
+		pool:  pool,
+		store: NewStore(pool),
+		env:   os.Getenv("ENV"),
+	}, nil
 }
 
 // Close releases the NATS connection and the pool. Call it after Consume returns.
@@ -60,6 +69,19 @@ func (c *ConsumerClient) Close() {
 // Consume blocks until ctx is canceled, then drains and returns.
 func (c *ConsumerClient) Consume(ctx context.Context) error {
 
+	// Turn to case or something later with the actual oauth setup
+	if c.env == "dev" {
+		sandBoxMerchant, err := clients.NewSquareClient().GetMerchant(ctx)
+		if err != nil {
+			return err
+		}
+
+		err = c.store.SaveMerchant(ctx, sandBoxMerchant)
+		if err != nil {
+			return err
+		}
+	}
+
 	consumer, err := c.js.Consumer(ctx, streamName, consumerName)
 
 	if err != nil {
@@ -69,14 +91,16 @@ func (c *ConsumerClient) Consume(ctx context.Context) error {
 	cc, err := consumer.Consume(func(msg jetstream.Msg) {
 		log.Printf("processing %s", msg.Subject())
 
-		savePaymentErr := c.store.SavePayment(ctx, msg.Data())
-		if savePaymentErr != nil {
-			log.Printf("payment save failed: %q", savePaymentErr)
+		if err := c.store.SavePayment(ctx, msg.Data()); err != nil {
+			log.Printf("payment save failed: %v", err)
+			if err := msg.NakWithDelay(30 * time.Second); err != nil {
+				log.Printf("nak failed: %v", err)
+			}
+			return // don't ack
 		}
 
-		ackErr := msg.Ack()
-		if ackErr != nil {
-			log.Printf("ack failed: %v", ackErr)
+		if err := msg.Ack(); err != nil {
+			log.Printf("ack failed: %v", err)
 		}
 	})
 	if err != nil {

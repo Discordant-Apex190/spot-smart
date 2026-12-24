@@ -1,11 +1,16 @@
 package clients
 
 import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
 	"net/http"
 	"os"
+	"spotsmart/internal"
 )
 
-const batchOrdersUrl = "https://connect.squareup.com/v2/orders/batch-retrieve"
+const sandboxGetMerchantUrl = "https://connect.squareupsandbox.com/v2/merchants/me"
 
 type SquareClient struct {
 	webclient http.Client
@@ -19,41 +24,41 @@ func NewSquareClient() *SquareClient {
 	}
 }
 
-// func (c SquareClient) RetrieveOrders(ctx context.Context, orders []string) (internal.BatchOrders, error) {
-// 	if len(orders) == 0 {
-// 		return internal.BatchOrders{}, nil
-// 	}
+func (c *SquareClient) GetMerchant(ctx context.Context) (internal.Merchant, error) {
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, sandboxGetMerchantUrl, nil)
+	if err != nil {
+		return internal.Merchant{}, err
+	}
 
-// 	orderForRequest := strings.NewReader(strings.Join(orders, ","))
-// 	request, err := http.NewRequestWithContext(ctx, http.MethodPost, batchOrdersUrl, orderForRequest)
-// 	if err != nil {
-// 		return internal.BatchOrders{}, err
-// 	}
-// 	request.Header.Set("Authorization", c.auth)
-// 	request.Header.Set("Content-Type", "application/json")
+	request.Header.Set("Authorization", "Bearer "+c.auth)
+	request.Header.Set("Content-Type", "application/json")
 
-// 	response, err := c.webclient.Do(request)
-// 	if err != nil {
-// 		return internal.BatchOrders{}, err
-// 	}
-// 	defer response.Body.Close()
+	response, err := c.webclient.Do(request)
+	if err != nil {
+		return internal.Merchant{}, err
+	}
+	defer response.Body.Close()
 
-// 	if response.StatusCode != http.StatusOK {
-// 		return internal.BatchOrders{}, fmt.Errorf("unexpected status code: %d", response.StatusCode)
-// 	}
+	if response.StatusCode != http.StatusOK {
+		return internal.Merchant{}, fmt.Errorf("get merchant: unexpected HTTP status %d", response.StatusCode)
+	}
 
-// 	responseBody, err := io.ReadAll(response.Body)
-// 	if err != nil {
-// 		return internal.BatchOrders{}, err
-// 	}
+	body, err := io.ReadAll(response.Body)
+	if err != nil {
+		return internal.Merchant{}, err
+	}
 
-// 	var batchOrders internal.BatchOrders
+	var result struct {
+		Merchant internal.Merchant `json:"merchant"`
+	}
+	err = json.Unmarshal(body, &result)
+	if err != nil {
+		return internal.Merchant{}, err
+	}
 
-// 	err = json.Unmarshal(responseBody, &batchOrders)
-// 	if err != nil {
-// 		return internal.BatchOrders{}, err
-// 	}
+	if result.Merchant.Id == "" {
+		return internal.Merchant{}, fmt.Errorf("get merchant: response missing merchant ID")
+	}
 
-// 	return batchOrders, nil
-
-// }
+	return result.Merchant, nil
+}
